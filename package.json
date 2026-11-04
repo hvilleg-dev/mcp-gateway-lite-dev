@@ -1,0 +1,22 @@
+{
+  "name": "mcp-gateway-lite",
+  "version": "1.0.0",
+  "description": "Lightweight Model Context Protocol (MCP) gateway router with authorization boundaries, audit logging, and tool aggregation.",
+  "main": "src/gateway.js",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "gateway",
+    "router",
+    "developer-tools"
+  ],
+  "author": "Harold Villegas (hvilleg-dev)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/gateway.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
