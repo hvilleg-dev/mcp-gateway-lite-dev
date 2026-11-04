@@ -1,133 +1,39 @@
-# Pull Request: mcp-gateway-lite
+## 🎯 Summary
 
-## 📋 Description
+<!-- Brief description of changes. What problem does this solve? -->
 
-**What is the purpose of this PR?**
-[Provide a clear, concise description of the change and the problem it solves. Include context about why this change is necessary.]
+## 🔍 Type of Change
 
-**Type of Change**
-- [ ] 🐛 Bug fix (non-breaking, fixes an existing issue)
-- [ ] ✨ New feature (non-breaking, adds functionality)
+- [ ] 🐛 Bug fix (non-breaking change that fixes an issue)
+- [ ] ✨ New feature (non-breaking change that adds functionality)
+- [ ] 💥 Breaking change (fix or feature that would cause existing functionality to change)
 - [ ] 📚 Documentation update
-- [ ] ♻️ Refactoring (code quality improvement without behavior change)
+- [ ] ♻️ Refactoring (no functional changes)
 - [ ] ⚡ Performance improvement
-- [ ] 🔒 Security fix / Security boundary enhancement
-- [ ] 🧪 Tests only
-
----
-
-## 🎯 Linked Issues
-
-Closes #[issue_number]
-
----
-
-## 📝 Changes Made
-
-**Detailed breakdown of changes:**
-
-- [ ] Change 1: [Description]
-- [ ] Change 2: [Description]
-- [ ] Change 3: [Description]
-
-### Impact on MCP Gateway Security or Routing
-
-**Does this change affect:**
-- [ ] Security boundaries (readOnly enforcement)?
-- [ ] Audit logging?
-- [ ] Tool registration/routing logic?
-- [ ] Gateway initialization?
-
-[Describe impact in detail]
-
----
-
-## ✅ Testing & Validation
-
-**How have you tested this change?**
-
-- [ ] Unit tests added/updated
-- [ ] Security tests added (if applicable)
-- [ ] Integration tests with MCP endpoints
-- [ ] All tests passing: `npm test`
-- [ ] Linting passing: `npm run lint`
-
-**Test Coverage:**
-- Lines added: [X]
-- Coverage impact: [X]%
-
-**Manual Testing Performed:**
-[Describe any manual testing, security testing, or multi-endpoint scenarios tested]
-
----
-
-## 🔒 Security Considerations
-
-**If this affects security:**
-- [ ] Principle of least privilege maintained
-- [ ] No credentials or secrets exposed
-- [ ] Audit logging complete and tamper-evident
-- [ ] Edge cases in read-only enforcement tested
-- [ ] No privilege escalation vectors introduced
-
----
+- [ ] 🔒 Security fix
 
 ## 📋 Checklist
 
-- [ ] My code follows the project style guidelines and conventions
-- [ ] I have self-reviewed my own code
+- [ ] My code follows the project's code style
+- [ ] I have performed a self-review of my own code
 - [ ] I have commented my code, particularly in hard-to-understand areas
 - [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings or linter errors
-- [ ] I have added tests that prove my fix/feature works
-- [ ] New and existing tests passed locally with my changes
-- [ ] I have updated the CHANGELOG.md
-- [ ] I have verified this PR works with Node.js 18, 20, and 22
-- [ ] I have verified security impact (if applicable)
+- [ ] My changes generate no new warnings
+- [ ] I have added tests that prove my fix is effective or that my feature works
+- [ ] New and existing unit tests passed locally with my changes
 
----
+## 🧪 Testing
 
-## 🔄 Related PRs
+<!-- Describe the tests you ran and how to reproduce them -->
 
-[Link any related or dependent PRs]
+## 📸 Screenshots (if applicable)
 
----
+<!-- Add screenshots if applicable -->
 
-## 📸 Audit Logs / Output Examples
+## 🔗 Related Issues
 
-[If applicable, show audit log entries demonstrating the change]
+Closes #(issue number)
 
-**Example Audit Log Entry:**
-```json
-{
-  "timestamp": "2026-11-03T15:30:45Z",
-  "tool": "example_tool",
-  "status": "SUCCESS",
-  "executionTime": 142,
-  "auditTrail": {...}
-}
-```
+## 📝 Notes
 
----
-
-## 🚀 Performance Impact
-
-**Latency before:** [ms]
-**Latency after:** [ms]
-**Impact:** [X]% improvement/regression
-
----
-
-## 🤔 Questions for Reviewers
-
-[Any specific concerns about security, routing logic, or audit trails you'd like feedback on]
-
----
-
-## 🏷️ Labels
-
-[Add relevant labels: `bug`, `feature`, `security`, `documentation`, `performance`, etc.]
-
----
-
-**Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>**
+<!-- Any additional information that reviewers should know -->
