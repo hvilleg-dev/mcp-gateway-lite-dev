@@ -11,8 +11,16 @@
     "router",
     "developer-tools"
   ],
-  "author": "Harold Villegas (hvilleg-dev)",
+  "author": "Harold Villegas (hvilleg-dev) <hvilleg@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hvilleg-dev/mcp-gateway-lite-dev.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hvilleg-dev/mcp-gateway-lite-dev/issues",
+    "email": "hvilleg@gmail.com"
+  },
   "scripts": {
     "test": "node tests/gateway.test.js"
   },

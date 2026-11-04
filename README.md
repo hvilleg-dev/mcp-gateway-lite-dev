@@ -64,3 +64,12 @@ npm test
 ## 📄 License
 
 [MIT](LICENSE) © [Harold Villegas](https://github.com/hvilleg-dev)
+
+## 📞 Contact & Connect
+
+- **GitHub:** [@hvilleg-dev](https://github.com/hvilleg-dev)
+- **LinkedIn:** [Harold Villegas](https://www.linkedin.com/in/harold-villegas/)
+- **Email:** [hvilleg@gmail.com](mailto:hvilleg@gmail.com)
+- **Portfolio:** https://github.com/hvilleg-dev
+
+Questions, feedback, or collaboration ideas? Reach out! ✨
