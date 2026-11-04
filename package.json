@@ -1,5 +1,5 @@
 {
-  "name": "mcp-gateway-lite",
+  "name": "mcp-gateway-lite-dev",
   "version": "1.0.0",
   "description": "Lightweight Model Context Protocol (MCP) gateway router with authorization boundaries, audit logging, and tool aggregation.",
   "main": "src/gateway.js",

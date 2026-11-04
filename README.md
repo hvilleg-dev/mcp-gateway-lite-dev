@@ -1,24 +1,24 @@
-# 🌐 mcp-gateway-lite
+# 🌐 mcp-gateway-lite-dev
 
 > **Lightweight Model Context Protocol (MCP) Gateway Router with Security Boundaries & Audit Logging.**
 
-[![CI](https://github.com/hvilleg-dev/mcp-gateway-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/hvilleg-dev/mcp-gateway-lite/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/hvilleg-dev/mcp-gateway-lite/actions/workflows/codeql.yml/badge.svg)](https://github.com/hvilleg-dev/mcp-gateway-lite/actions/workflows/codeql.yml)
+[![CI](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/codeql.yml/badge.svg)](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-green.svg)](https://nodejs.org/)
 
-`mcp-gateway-lite` provides a hardened, zero-dependency middleware layer for routing tool calls across multiple Model Context Protocol (MCP) endpoints. It protects agent environments by enforcing read-only execution boundaries and recording complete tamper-evident audit logs.
+`mcp-gateway-lite-dev` provides a hardened, zero-dependency middleware layer for routing tool calls across multiple Model Context Protocol (MCP) endpoints. It protects agent environments by enforcing read-only execution boundaries and recording complete tamper-evident audit logs.
 
 ---
 
 ## ⚡ Quick Start
 
 ```bash
-npm install mcp-gateway-lite
+npm install mcp-gateway-lite-dev
 ```
 
 ```javascript
-const { MCPGateway } = require('mcp-gateway-lite');
+const { MCPGateway } = require('mcp-gateway-lite-dev');
 
 // Initialize gateway with read-only security boundary
 const gateway = new MCPGateway({
