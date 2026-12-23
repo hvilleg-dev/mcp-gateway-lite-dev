@@ -1,58 +1,42 @@
-const assert = require('assert');
-const { MCPGateway } = require('../src/gateway.js');
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { MCPGateway } = require('../src/gateway');
 
-async function runTests() {
-  console.log('🧪 Running unit tests for mcp-gateway-lite...');
-
+test('v1 API: register, list and run tools', async () => {
   const gateway = new MCPGateway({ name: 'test-gateway', readOnly: false });
+  gateway.registerTool({ name: 'read_status', isWrite: false }, async p => ({ cluster: p.cluster }));
+  gateway.registerTool({ name: 'purge_cache', isWrite: true }, async p => ({ purged: true, items: p.items }));
+  assert.strictEqual(gateway.listTools().length, 2);
+  assert.strictEqual((await gateway.executeTool('read_status', { cluster: 'prod-01' })).result.cluster, 'prod-01');
+  assert.strictEqual((await gateway.executeTool('purge_cache', { items: 5 })).result.purged, true);
+});
 
-  // Test 1: Register read tool
-  gateway.registerTool(
-    { name: 'read_status', description: 'Reads system status', isWrite: false },
-    async (params) => ({ online: true, cluster: params.cluster || 'main' })
-  );
-
-  // Test 2: Register write tool
-  gateway.registerTool(
-    { name: 'purge_cache', description: 'Purges cluster cache', isWrite: true },
-    async (params) => ({ purged: true, items: params.items || 0 })
-  );
-
-  assert.strictEqual(gateway.listTools().length, 2, 'Should list 2 registered tools');
-
-  // Test 3: Execute read tool successfully
-  const readRes = await gateway.executeTool('read_status', { cluster: 'prod-01' });
-  assert.strictEqual(readRes.result.cluster, 'prod-01');
-
-  // Test 4: Execute write tool in standard mode
-  const writeRes = await gateway.executeTool('purge_cache', { items: 5 });
-  assert.strictEqual(writeRes.result.purged, true);
-
-  // Test 5: Security boundary in Read-Only mode
-  const securedGateway = new MCPGateway({ name: 'secure-read-only', readOnly: true });
-  securedGateway.registerTool(
-    { name: 'delete_resource', isWrite: true },
-    async () => ({ deleted: true })
-  );
-
-  let denied = false;
-  try {
-    await securedGateway.executeTool('delete_resource');
-  } catch (err) {
-    denied = true;
-    assert(err.message.includes('Security violation'), 'Should throw security error');
-  }
-  assert.strictEqual(denied, true, 'Write operations must be rejected in read-only mode');
-
-  // Test 6: Audit logs recording
-  const logs = securedGateway.getAuditLogs();
+test('v1 API: read-only mode blocks isWrite tools and logs DENIED', async () => {
+  const gateway = new MCPGateway({ readOnly: true });
+  gateway.registerTool({ name: 'delete_resource', isWrite: true }, async () => ({ deleted: true }));
+  await assert.rejects(gateway.executeTool('delete_resource'), /Security violation/);
+  const logs = gateway.getAuditLogs();
   assert.strictEqual(logs.length, 1);
   assert.strictEqual(logs[0].status, 'DENIED');
+});
 
-  console.log('✅ All 6 test suites passed successfully!');
-}
+test('MCP annotations decide in read-only mode', async () => {
+  const gateway = new MCPGateway({ readOnly: true });
+  gateway.registerTool({ name: 'r', annotations: { readOnlyHint: true } }, async () => 1);
+  gateway.registerTool({ name: 'w', annotations: { readOnlyHint: false } }, async () => 2);
+  assert.strictEqual((await gateway.executeTool('r')).result, 1);
+  await assert.rejects(gateway.executeTool('w'), /not allowed/);
+});
 
-runTests().catch(err => {
-  console.error('❌ Test failed:', err);
-  process.exit(1);
+test('unknown tools and handler errors are logged', async () => {
+  const gateway = new MCPGateway();
+  gateway.registerTool({ name: 'fails' }, async () => { throw new Error('nope'); });
+  await assert.rejects(gateway.executeTool('missing'), /not found/);
+  await assert.rejects(gateway.executeTool('fails'), /nope/);
+  assert.deepStrictEqual(gateway.getAuditLogs().map(l => l.status), ['NOT_FOUND', 'ERROR']);
+});
+
+test('invalid registration throws', () => {
+  assert.throws(() => new MCPGateway().registerTool({}, () => {}), /Invalid tool registration/);
 });

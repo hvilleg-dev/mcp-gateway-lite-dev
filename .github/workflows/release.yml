@@ -1,8 +1,9 @@
 name: Release
 
+# Publishing to npm is a deliberate step: run this workflow by hand
+# (Actions > Release > Run workflow) when you want a new version on npm.
 on:
-  push:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   release:

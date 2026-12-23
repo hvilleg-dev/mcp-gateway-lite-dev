@@ -1,123 +1,61 @@
-# 🏗️ Architecture — mcp-gateway-lite
-
-## Model Context Protocol (MCP) Gateway
-
-```mermaid
-graph TD
-    A["AI Agent"] -->|MCP Call| B["mcp-gateway-lite"]
-    B -->|Route| C{Tool Type Check}
-    C -->|Read-Only| D["Safe Execution"]
-    C -->|Write| E{Read-Only Mode?}
-    E -->|Enabled| F["DENIED"]
-    E -->|Disabled| D
-    D -->|Execute| G["Backend MCP Server"]
-    G -->|Response| B
-    B -->|Audit Log| H["Tamper-Evident Log"]
-    B -->|Return| A
-    
-    style B fill:#2196F3,color:#fff
-    style F fill:#F44336,color:#fff
-    style D fill:#4CAF50,color:#fff
-    style H fill:#FF9800,color:#fff
-```
-
-## Core Responsibilities
-
-### 1. **Security Boundary Enforcement**
-- Validates every tool call before execution
-- Enforces `readOnly` mode when enabled
-- Prevents unauthorized write operations
-
-### 2. **Tool Registry**
-- Maintains map of registered tools
-- Stores tool metadata: `name`, `description`, `isWrite` flag
-- Supports dynamic registration
-
-### 3. **Execution Engine**
-- Routes tool calls to registered handlers
-- Captures execution context (params, timestamps, status)
-- Returns structured responses
-
-### 4. **Audit Logging**
-- Records all tool calls with timestamps
-- Captures parameters, outcomes, error details
-- Tamper-evident log format (immutable append-only)
-
-## Security Model
+# Architecture — mcp-gateway-lite-dev
 
 ```mermaid
 graph LR
-    A["Incoming Tool Call"] -->|Validate| B["Permission Check"]
-    B -->|readOnly=true<br/>isWrite=true| C["DENY"]
-    B -->|readOnly=false<br/>OR<br/>isWrite=false| D["ALLOW"]
-    D -->|Execute| E["Tool Handler"]
-    
-    C -->|Log DENIED| F["Audit Log"]
-    E -->|Log SUCCESS/ERROR| F
-    
-    style C fill:#F44336,color:#fff
-    style D fill:#4CAF50,color:#fff
-    style F fill:#FF9800,color:#fff
+    C["MCP client<br/>(Claude, Cursor, ...)"] -- "JSON-RPC over stdio" --> G["mcp-gateway-lite-dev"]
+    G -- "allowed messages" --> S["MCP server<br/>(child process)"]
+    S -- "responses" --> G
+    G -- "responses<br/>(tools/list filtered)" --> C
+    G -- "one line per tool call" --> A["audit.jsonl<br/>(hash-chained)"]
 ```
 
-## Data Structures
+## Files
 
-```typescript
-interface Tool {
-  name: string;
-  description: string;
-  isWrite: boolean;  // true = mutating operation
-}
+| File | Job |
+|---|---|
+| `bin/mcp-gateway-lite-dev.js` | Command line: parses options, starts the proxy, `verify` subcommand |
+| `src/proxy.js` | Spawns the server and relays newline-delimited JSON-RPC in both directions |
+| `src/policy.js` | Decides allow/deny from the mode, `--allow`/`--deny` patterns and tool annotations |
+| `src/audit.js` | Append-only JSONL log with a SHA-256 hash chain; verification |
+| `src/gateway.js` | In-process `MCPGateway` class (v1 API) built on the same policy and audit log |
 
-interface AuditEntry {
-  timestamp: Date;
-  tool: string;
-  parameters: Record<string, any>;
-  status: 'SUCCESS' | 'DENIED' | 'ERROR';
-  error?: string;
-}
-```
+## Message handling
 
-## Deployment Patterns
+Client to server:
 
-### Pattern 1: Production Agent Gateway
-```javascript
-const gateway = new MCPGateway({
-  name: 'prod-agent',
-  readOnly: true  // All tools become inspection-only
-});
-```
+- `tools/call`: the policy decides. If the tool has not been seen in a `tools/list` yet, the gateway first asks the server for the full list itself (all pages, with its own request ids that never reach the client). Denied calls are answered by the gateway with a tool error (`isError: true`) and never reach the server. Allowed calls are forwarded and remembered so their outcome can be logged.
+- `tools/list`: forwarded; the answer is filtered.
+- Everything else (initialize, ping, resources, prompts, notifications, answers to server requests): forwarded as is. Client messages are handled one at a time, so their order is kept. JSON-RPC batches are split into single messages so a `tools/call` inside a batch is still checked.
 
-### Pattern 2: Development Gateway
-```javascript
-const gateway = new MCPGateway({
-  name: 'dev-agent',
-  readOnly: false  // Full tool execution allowed
-});
-```
+Server to client:
 
-## Audit Logging Example
+- Answer to a `tools/list`: the full list is cached (for later decisions), blocked tools are removed unless `--show-blocked`.
+- Answer to an allowed `tools/call`: logged as `SUCCESS` or `ERROR`, then forwarded.
+- `notifications/tools/list_changed`: the cache is marked stale, then forwarded.
+- Answers to the gateway's own requests are consumed, not forwarded.
+
+## Decision order
+
+1. `--deny` pattern matches → block
+2. `--allow` pattern matches → allow
+3. mode `off` → allow
+4. tool unknown → block
+5. `readOnlyHint: true` → allow
+6. mode `no-destructive` and `destructiveHint: false` → allow
+7. otherwise → block
+
+## Audit entry
 
 ```json
 {
-  "timestamp": "2026-11-03T23:46:00.000Z",
-  "tool": "fetch_user_profile",
-  "parameters": {"userId": "user_123"},
-  "status": "SUCCESS",
-  "result": {"userId": "user_123", "status": "active"}
+  "ts": "ISO time",
+  "tool": "write_file",
+  "status": "SUCCESS | ERROR | DENIED | NOT_FOUND",
+  "reason": "why it was allowed or blocked",
+  "prev": "hash of the previous entry (64 zeros for the first)",
+  "argsHash": "SHA-256 of the arguments as canonical JSON",
+  "hash": "SHA-256 of this entry without the hash field, as canonical JSON"
 }
 ```
 
-## Performance Characteristics
-
-- **Latency:** <1ms per tool call (overhead)
-- **Zero External Dependencies:** Pure JavaScript
-- **Memory:** ~1MB for typical tool registry
-- **Audit Log:** ~200 bytes per entry
-
-## Testing Strategy
-
-- **Unit Tests:** Tool registration, permission checks, audit logging
-- **Integration Tests:** End-to-end MCP routing
-- **Security Tests:** Boundary enforcement with readOnly mode
-- **Coverage:** 80%+
+`verify` recomputes every hash and checks every `prev`, and reports the first line where the chain breaks.

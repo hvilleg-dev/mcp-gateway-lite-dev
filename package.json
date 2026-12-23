@@ -1,15 +1,19 @@
 {
   "name": "mcp-gateway-lite-dev",
   "version": "1.0.0",
-  "description": "Lightweight Model Context Protocol (MCP) gateway router with authorization boundaries, audit logging, and tool aggregation.",
-  "main": "src/gateway.js",
+  "description": "Read-only guard for any MCP server: a stdio proxy that blocks write tools using MCP tool annotations and keeps a hash-chained audit log. Zero dependencies.",
+  "main": "src/index.js",
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "mcp-proxy",
+    "mcp-gateway",
+    "read-only",
     "ai-agents",
-    "gateway",
-    "router",
-    "developer-tools"
+    "agent-security",
+    "audit-log",
+    "claude",
+    "llm-tools"
   ],
   "author": "Harold Villegas (hvilleg-dev) <hvilleg@gmail.com>",
   "license": "MIT",
@@ -22,9 +26,18 @@
     "email": "hvilleg@gmail.com"
   },
   "scripts": {
-    "test": "node tests/gateway.test.js"
+    "test": "node --test tests/policy.test.js tests/audit.test.js tests/gateway.test.js tests/proxy.test.js"
   },
   "engines": {
     "node": ">=18.0.0"
-  }
+  },
+  "bin": {
+    "mcp-gateway-lite-dev": "bin/mcp-gateway-lite-dev.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ]
 }
