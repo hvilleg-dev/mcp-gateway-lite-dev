@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Full Spanish README, demo image with real output, contributing guide, code of conduct and security policy in English and Spanish.
+- CI also tests on Node.js 24.
+
 ## [2.0.0] - 2026-12-31
 
 ### Changed (breaking)
