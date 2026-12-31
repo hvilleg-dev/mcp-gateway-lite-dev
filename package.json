@@ -1,6 +1,6 @@
 {
   "name": "mcp-gateway-lite-dev",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Read-only guard for any MCP server: a stdio proxy that blocks write tools using MCP tool annotations and keeps a hash-chained audit log. Zero dependencies.",
   "main": "src/index.js",
   "keywords": [
@@ -38,6 +38,8 @@
     "bin",
     "src",
     "README.md",
-    "LICENSE"
-  ]
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/hvilleg-dev/mcp-gateway-lite-dev#readme"
 }
