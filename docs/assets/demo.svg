@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="335" viewBox="0 0 820 335" role="img" aria-label="mcp-gateway-lite-dev in read-only mode: the agent sees 2 of 5 tools, read_file runs, write_file is blocked, and verify reports the audit chain intact">
+<rect width="100%" height="100%" rx="12" fill="#0b1e3a"/>
+<rect width="100%" height="36" rx="12" fill="#12305c"/><rect y="24" width="100%" height="12" fill="#12305c"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="410.0" y="23" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9cc9ff">terminal</text>
+<text x="22" y="62" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#5ec8ff">$</tspan><tspan fill="#e6f1ff"> mcp-gateway-lite-dev --audit audit.jsonl -- node server.js</tspan></text>
+<text x="22" y="85" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#9fb3c8">  # what the agent sees and gets back</text>
+<text x="22" y="108" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#e6f1ff" font-weight="bold">tools/list   server offers 5 tools, agent sees 2:</text>
+<text x="22" y="131" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#7ee2a8">             read_file, read_broken</text>
+<text x="22" y="154" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#e6f1ff" font-weight="bold">tools/call   read_file</text>
+<text x="22" y="177" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#7ee2a8">             ✔ allowed  →  &quot;ran read_file&quot;</text>
+<text x="22" y="200" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#e6f1ff" font-weight="bold">tools/call   write_file</text>
+<text x="22" y="223" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#ff8a8a">             ✘ Blocked by mcp-gateway-lite-dev: tool &#x27;write_file&#x27; is not</text>
+<text x="22" y="246" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#ff8a8a">               allowed (read-only mode blocks tools that may write).</text>
+<text x="22" y="281" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve"><tspan fill="#5ec8ff">$</tspan><tspan fill="#e6f1ff"> mcp-gateway-lite-dev verify audit.jsonl</tspan></text>
+<text x="22" y="304" font-family="Consolas, Menlo, monospace" font-size="15" xml:space="preserve" fill="#7ee2a8">OK: 2 entries, chain intact</text>
+</svg>

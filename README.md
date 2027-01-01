@@ -1,8 +1,8 @@
 # 🛡️ mcp-gateway-lite-dev
 
 > **Make any MCP server read-only.** A tiny stdio proxy that blocks write tools using the MCP tool annotations, and keeps a hash-chained audit log.
->
-> **Haz que cualquier servidor MCP sea de solo lectura.** Un proxy pequeño que bloquea las herramientas que escriben y guarda un registro de auditoría encadenado.
+
+**English** · [Español](README.es.md)
 
 [![CI](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/codeql.yml/badge.svg)](https://github.com/hvilleg-dev/mcp-gateway-lite-dev/actions/workflows/codeql.yml)
@@ -17,6 +17,10 @@ MCP client  ⇄  mcp-gateway-lite-dev  ⇄  any MCP server (stdio)
                  │ checks every tools/call
                  └─ audit.jsonl (hash-chained)
 ```
+
+![mcp-gateway-lite-dev in read-only mode: the agent sees 2 of 5 tools, write_file is blocked and the audit chain verifies](docs/assets/demo.svg)
+
+<sub>Real output against the test server in `tests/fixtures`: of its 5 tools, only the 2 marked read-only reach the agent.</sub>
 
 ## ⚡ Quick start
 
@@ -135,11 +139,11 @@ The v1 API (`readOnly: true` and `isWrite` on tools) still works. `startProxy`, 
 npm test   # 19 tests: policy, audit chain, library API, and the proxy against a fake MCP server
 ```
 
-Zero runtime dependencies. Tested on Linux, Windows and macOS with Node 18, 20 and 22.
+Zero runtime dependencies. Tested on Linux, Windows and macOS with Node 18, 20, 22 and 24.
 
-## 🇪🇸 En español
+## 🤝 Contributing
 
-`mcp-gateway-lite-dev` se pone delante de cualquier servidor MCP y solo deja pasar las herramientas de lectura. Lee las anotaciones que el protocolo MCP ya define (`readOnlyHint`, `destructiveHint`), oculta y bloquea las que escriben, y guarda un registro de auditoría donde cada línea lleva el hash de la anterior, para que cualquier cambio se note con `verify`. Los argumentos nunca se guardan en texto plano. No tiene dependencias.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as the [security policy](SECURITY.md) explains.
 
 ---
 
