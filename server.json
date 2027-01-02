@@ -1,0 +1,55 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hvilleg-dev/mcp-gateway-lite-dev",
+  "title": "MCP Gateway Lite",
+  "description": "Read-only guard for any MCP server: blocks write tools and keeps a hash-chained audit log.",
+  "repository": {
+    "url": "https://github.com/hvilleg-dev/mcp-gateway-lite-dev",
+    "source": "github"
+  },
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-gateway-lite-dev",
+      "version": "2.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--mode",
+          "description": "read-only (default), no-destructive or off",
+          "default": "read-only",
+          "isRequired": false,
+          "choices": [
+            "read-only",
+            "no-destructive",
+            "off"
+          ]
+        },
+        {
+          "type": "named",
+          "name": "--audit",
+          "description": "Append a hash-chained JSONL audit log to this file",
+          "isRequired": false,
+          "valueHint": "audit_file"
+        },
+        {
+          "type": "positional",
+          "value": "--",
+          "description": "Separator before the MCP server command to guard"
+        },
+        {
+          "type": "positional",
+          "valueHint": "server_command",
+          "description": "The MCP server command to guard, followed by its arguments",
+          "isRequired": true,
+          "isRepeated": true
+        }
+      ]
+    }
+  ]
+}

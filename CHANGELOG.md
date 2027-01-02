@@ -6,6 +6,7 @@
 
 - Full Spanish README, demo image with real output, contributing guide, code of conduct and security policy in English and Spanish.
 - CI also tests on Node.js 24.
+- `server.json` and `mcpName` in `package.json`, so the package can be listed in the official MCP Registry as `io.github.hvilleg-dev/mcp-gateway-lite-dev`.
 
 ## [2.0.0] - 2026-12-31
 
